@@ -251,6 +251,14 @@ pub fn android_main(app: winit::platform::android::activity::AndroidApp) {
         // Required on Android: eframe hands this to
         // `EventLoopBuilderExtAndroid::with_android_app` and errors without it.
         android_app: Some(app),
+                wgpu_options: eframe::egui_wgpu::WgpuConfiguration {
+            surface: {
+                let mut surface = eframe::egui_wgpu::SurfaceConfig::LOW_LATENCY;
+                surface.present_mode = eframe::wgpu::PresentMode::AutoNoVsync;
+                surface
+            },
+            ..Default::default()
+        },
         ..Default::default()
     };
 
